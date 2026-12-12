@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
 <link rel="alternate" type="text/markdown" title="Markdown version" href="/index.md">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="stylesheet" href="/assets/css/direction.css?v=2">
+<link rel="stylesheet" href="/assets/css/direction.css?v=3">
 </head>
 <body>
 
@@ -55,54 +55,83 @@
   <div class="letter">
     <p>My grandfather was a lieutenant colonel, a plastic surgeon, and a philanthropist. During a particularly difficult chapter of my young life, when I was struggling to get myself together, he gave me a piece of advice I've carried ever since.</p>
     <blockquote>“You cannot control where you are standing, but you can control where you are <em>pointing.</em>”</blockquote>
+    <details>
+      <summary>How his advice shaped my work with AI</summary>
     <p>Today, I think about those words a lot.</p>
     <p>Artificial intelligence is an unstoppable force. None of us gets to choose the moment in history we're standing in. But we do get a say in where we point it.</p>
+    </details>
     <p>I help people and businesses organize artificial intelligence and point it in a direction that serves their lives, their careers, and their companies.</p>
-    <p>This is where I share how.</p>
   </div>
   <section class="practice" aria-labelledby="start">
     <h2 id="start">You’re human. Prompt like one.</h2>
-    <p>My grandfather’s advice is also how I talk to AI. I tell it where I’m standing, including how I feel, and where I’m pointing, including how I want to feel when I get there.</p>
-    <p>When I’m overwhelmed, a detailed plan can feel like one more job. So I’ll say, “Ask me one question at a time.” The feeling gives AI context. The request tells it what help would look like.</p>
-    <p>Try one of these examples. Change the details to fit your day and share only what you’re comfortable sharing.</p>
-    <details open>
-      <summary>I’m overwhelmed by a deadline.</summary>
-      <div class="example">
+    <div class="meter" hidden>
+      <span id="count"></span>
+      <progress max="4" value="1" aria-label="Lesson progress"></progress>
+    </div>
+    <div data-step="1">
+      <h3>Where are you standing?</h3>
+      <p>Choose one situation. In four short steps, you’ll see how a feeling can change what you ask AI to do, then leave with a prompt you can make your own.</p>
+      <div class="choices" hidden>
+        <button type="button" data-choice="0">I’m overwhelmed by a deadline.</button>
+        <button type="button" data-choice="1">I’m frustrated with how much time my team loses.</button>
+        <button type="button" data-choice="2">I’m second-guessing myself at work.</button>
+      </div>
+    </div>
+    <div data-step="2">
+      <h3>Where do you want to go?</h3>
+      <div data-case="0">
+        <p>From a knot in your stomach to a recommendation you can defend.</p>
+        <div class="example">
         <p id="prompt-1">I owe my team a proposal by 4 today. I’ve got two hours, scattered notes, and a knot in my stomach. I keep rewriting the first paragraph. I want to walk into that meeting knowing I can defend my recommendation. Ask me one question at a time, starting with the decision my team needs to make. Once I share my notes, draft the shortest proposal that supports that decision. Flag any claims I can’t back up and leave me 20 minutes to review.</p>
         <button type="button" data-copy="prompt-1" hidden>Copy prompt</button>
         <span role="status"></span>
       </div>
-      <p><strong>Why I ask this way</strong></p>
-      <p>“I keep rewriting the first paragraph” tells AI where I’m stuck. Starting with the decision gives me a way in. Asking for unsupported claims makes my confidence depend on what I can defend.</p>
-    </details>
-    <details>
-      <summary>I’m frustrated with how much time my team loses.</summary>
-      <div class="example">
+      </div>
+      <div data-case="1">
+        <p>From losing Fridays to reports to giving your team the afternoon back.</p>
+        <div class="example">
         <p id="prompt-2">Every Friday my team spends hours piecing together a status report. I’m frustrated, and I’m worried that adding AI will just give everyone another thing to check. I want us to get Friday afternoons back without losing track of problems. Ask me how we put the report together, one step at a time. Choose one step an AI agent could handle for a week. Spell out what it needs, who checks it, and when it should stop and ask. Help me count time saved after review and catch anything we missed.</p>
         <button type="button" data-copy="prompt-2" hidden>Copy prompt</button>
         <span role="status"></span>
       </div>
-      <p><strong>Why I ask this way</strong></p>
-      <p>The worry about extra work changes the test. A draft that takes five minutes to generate and an hour to fix could cost us time. A one-week trial gives the team a chance to find that out before committing.</p>
-    </details>
-    <details>
-      <summary>I’m second-guessing myself at work.</summary>
-      <div class="example">
+      </div>
+      <div data-case="2">
+        <p>From wishing you’d spoken up to practicing your answer out loud.</p>
+        <div class="example">
         <p id="prompt-3">I stayed quiet in a meeting because I was afraid my idea would sound naive. I’m still kicking myself. Next time I want to speak up and know how to handle a tough question. Ask me what I wanted to say. Then play a skeptical colleague and ask one fair question. Wait for my answer. Tell me where my reasoning holds up and where it needs work. Let me try again in my own words.</p>
         <button type="button" data-copy="prompt-3" hidden>Copy prompt</button>
         <span role="status"></span>
       </div>
-      <p><strong>Why I ask this way</strong></p>
-      <p>“I stayed quiet” changes the assignment. A polished script would leave me without practice answering a challenge. Asking AI to wait gives me that practice, and the second try lets me use the feedback right away.</p>
-    </details>
-    <h3>Ask AI to break down your prompt</h3>
-    <p>Use this in the same chat after you try a prompt. Comparing two replies helps you see which words made a difference. You get to decide whether the answer moves the work forward and makes the next step feel manageable.</p>
+      </div>
+      <p>Adapt this in your AI chat. Share only what you’re comfortable sharing.</p>
+    </div>
+    <div data-step="3">
+      <h3>What changes when you say how you feel?</h3>
+      <p data-case="0">“I keep rewriting the first paragraph” tells AI where I’m stuck. Starting with the decision gives me a way in. Asking for unsupported claims makes my confidence depend on what I can defend.</p>
+      <p data-case="1">The worry about extra work changes the test. A draft that takes five minutes to generate and an hour to fix could cost us time. A one-week trial gives the team a chance to find that out before committing.</p>
+      <p data-case="2">“I stayed quiet” changes the assignment. A polished script would leave me without practice answering a challenge. Asking AI to wait gives me that practice, and the second try lets me use the feedback right away.</p>
+      <p>Try this follow-up in the same chat to compare two ways AI could respond.</p>
       <div class="example">
         <p id="prompt-4">Look back at my original request. Quote the words that tell you where I’m starting, what I want to accomplish, and how I want to feel afterward. For each, explain how it could change the help you offer. Show me two possible opening replies, one with the emotional context and one without it. What did you have to assume? Ask me one question to check whether your approach actually helps.</p>
         <button type="button" data-copy="prompt-4" hidden>Copy follow-up</button>
         <span role="status"></span>
       </div>
-    <a href="/reeves/tutorials/">Explore Reeves’ AI tutorials →</a>
+    </div>
+    <div data-step="4">
+      <h3>You’re done. Take this with you.</h3>
+      <p>Next time, try filling in these blanks. Give AI a starting point, a direction and one way to help.</p>
+      <div class="example">
+        <p id="template">I’m dealing with [situation] and I feel [emotion]. I want to [goal] and come away feeling [desired state]. What would help me most right now is [kind of help]. Start by [one small step].</p>
+        <button type="button" data-copy="template" hidden>Copy template</button>
+        <span role="status"></span>
+      </div>
+      <p>After the first reply, ask yourself, “Am I closer to my goal? Does the next step feel more manageable?” If either answer is no, tell AI what’s still getting in your way.</p>
+      <a href="/reeves/tutorials/">Explore Reeves’ AI tutorials →</a>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" id="previous">← Back</button>
+      <button type="button" id="advance"></button>
+    </div>
   </section>
 
   <a class="tile feature" href="/reeves/">
@@ -180,6 +209,43 @@
       }
     });
   });
+
+  const lesson = document.querySelector('.practice');
+  const advance = lesson.querySelector('#advance');
+  const count = lesson.querySelector('#count');
+  const controls = lesson.querySelector('.controls');
+  const steps = Array.from(lesson.querySelectorAll('[data-step]'));
+  let choice = '0';
+  let step = 1;
+
+  function showStep(number, moveFocus = true) {
+    step = number;
+    steps.forEach((panel, i) => { panel.hidden = i + 1 !== step; });
+    lesson.querySelectorAll('[data-case]').forEach(el => { el.hidden = el.dataset.case !== choice; });
+    lesson.querySelectorAll('[role="status"]').forEach(el => { el.textContent = ''; });
+    count.textContent = 'Step ' + step + ' of ' + steps.length;
+    lesson.querySelector('progress').value = step;
+    controls.hidden = step === 1;
+    advance.textContent = ['', '', 'Why this works →', 'Finish & get my template →', 'Try another situation'][step];
+    const heading = steps[step - 1].querySelector('h3');
+    heading.tabIndex = -1;
+    heading.setAttribute('aria-describedby', 'count');
+    if (moveFocus) {
+      heading.focus({preventScroll:true});
+      lesson.scrollIntoView({block:'start'});
+    }
+  }
+  lesson.querySelectorAll('[data-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      choice = button.dataset.choice;
+      showStep(2);
+    });
+  });
+  lesson.querySelector('#previous').addEventListener('click', () => showStep(step - 1));
+  advance.addEventListener('click', () => showStep(step === steps.length ? 1 : step + 1));
+  lesson.querySelector('.choices').hidden = false;
+  lesson.querySelector('.meter').hidden = false;
+  showStep(1, false);
 
   function set(t, persist){
     document.documentElement.setAttribute('data-theme',t);
