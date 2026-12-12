@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
 <link rel="alternate" type="text/markdown" title="Markdown version" href="/index.md">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="stylesheet" href="/assets/css/direction.css?v=3">
+<link rel="stylesheet" href="/assets/css/direction.css?v=4">
 </head>
 <body>
 
@@ -47,30 +47,64 @@
 </div>
 
 <main class="portal">
-  <div class="prompt">$ shanklin.ai</div>
-  <header class="intro">
-    <a href="/assets/img/daniel-photo.png"><img class="daniel-photo" src="/assets/img/daniel-photo.png" alt="Daniel Shanklin" width="88" height="88"></a>
-    <h1>I'm <em>Daniel</em>.</h1>
+  <header class="mast">
+    <a href="#home" class="identity"><img src="/assets/img/daniel-photo.png" alt="" width="48" height="48">Daniel Shanklin</a>
+    <nav aria-label="Main"><a href="#story">My story</a><a href="#projects">Projects</a></nav>
   </header>
+  <section id="home" class="cover" tabindex="-1">
+    <svg class="compass" viewBox="-180 -180 360 360" aria-hidden="true" fill="none" stroke="currentColor">
+        <defs>
+          <g id="division">
+            <path d="M0-134v18" stroke-width="2"/>
+            <path d="M0-134v7" transform="rotate(5)"/>
+            <path d="M0-134v7" transform="rotate(10)"/>
+            <path d="M0-134v11" transform="rotate(15)"/>
+            <path d="M0-134v7" transform="rotate(20)"/>
+            <path d="M0-134v7" transform="rotate(25)"/>
+          </g>
+          <g id="quadrant"><use href="#division"/><use href="#division" transform="rotate(30)"/><use href="#division" transform="rotate(60)"/></g>
+        </defs>
+        <g opacity=".48">
+          <circle r="141"/><circle r="110"/><circle r="78" stroke-dasharray="1 6"/>
+          <path d="M0-104V104M-104 0H104M-71-71L71 71M-71 71L71-71" opacity=".5"/>
+        </g>
+        <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/><use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
+        <g stroke="none" fill="currentColor" font-size="16" text-anchor="middle">
+          <text y="-152" fill="var(--accent-ink)">N</text><text y="164">S</text><text x="-159" y="6">W</text><text x="159" y="6">E</text>
+        </g>
+        <g transform="rotate(36)" stroke="none">
+          <path fill="var(--ink)" d="M0 121L-20 0H20Z"/>
+          <path fill="var(--accent)" d="M0-121L-20 0H20Z"/>
+          <path fill="var(--bg)" opacity=".32" d="M0-121L20 0L0 121Z"/>
+          <circle r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle r="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+    <div>
+      <h1>“You cannot control where you are standing, but you can control where you are <em>pointing.</em>”</h1>
+      <a class="credit" href="#story">— My grandfather</a>
+      <div class="begin"><a href="#start">Try my AI exercise →</a><span>4 steps</span></div>
+    </div>
+  </section>
+  <section id="story" tabindex="-1">
+    <h2>I'm <em>Daniel</em>.</h2>
   <div class="letter">
     <p>My grandfather was a lieutenant colonel, a plastic surgeon, and a philanthropist. During a particularly difficult chapter of my young life, when I was struggling to get myself together, he gave me a piece of advice I've carried ever since.</p>
     <blockquote>“You cannot control where you are standing, but you can control where you are <em>pointing.</em>”</blockquote>
-    <details>
-      <summary>How his advice shaped my work with AI</summary>
     <p>Today, I think about those words a lot.</p>
     <p>Artificial intelligence is an unstoppable force. None of us gets to choose the moment in history we're standing in. But we do get a say in where we point it.</p>
-    </details>
     <p>I help people and businesses organize artificial intelligence and point it in a direction that serves their lives, their careers, and their companies.</p>
   </div>
-  <section class="practice" aria-labelledby="start">
-    <h2 id="start">You’re human. Prompt like one.</h2>
+    <div class="begin"><a href="#start">Try my AI exercise →</a><span>4 steps</span></div>
+  </section>
+  <section class="practice" id="start" tabindex="-1" aria-labelledby="lesson-title">
+    <h2 id="lesson-title">You’re human. Prompt like one.</h2>
     <div class="meter" hidden>
       <span id="count"></span>
       <progress max="4" value="1" aria-label="Lesson progress"></progress>
     </div>
     <div data-step="1">
       <h3>Where are you standing?</h3>
-      <p>Choose one situation. In four short steps, you’ll see how a feeling can change what you ask AI to do, then leave with a prompt you can make your own.</p>
+      <p>Pick the one that feels familiar.</p>
       <div class="choices" hidden>
         <button type="button" data-choice="0">I’m overwhelmed by a deadline.</button>
         <button type="button" data-choice="1">I’m frustrated with how much time my team loses.</button>
@@ -134,6 +168,8 @@
     </div>
   </section>
 
+  <section id="projects" tabindex="-1">
+  <h2>Projects &amp; work</h2>
   <a class="tile feature" href="/reeves/">
     <img class="tile-avatar" src="/assets/img/reeves-avatar-256.webp" alt="Reeves" width="88" height="88">
     <span class="tile-body">
@@ -179,6 +215,8 @@
       </a>
     </div>
   </div>
+  </section>
+  <a class="return" href="#home">← Home</a>
 </main>
 
 <footer class="site door-foot">
@@ -246,6 +284,10 @@
   lesson.querySelector('.choices').hidden = false;
   lesson.querySelector('.meter').hidden = false;
   showStep(1, false);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#start') showStep(1, false);
+    window.scrollTo(0, 0);
+  });
 
   function set(t, persist){
     document.documentElement.setAttribute('data-theme',t);
