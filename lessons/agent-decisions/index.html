@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="Would you let AI send it? | Daniel Shanklin">
+<meta property="og:description" content="Run a fictional order desk through five decisions about evidence, authority, retries, model changes and human review capacity.">
+<meta property="og:image" content="https://shanklin.ai/lessons/agent-decisions/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Would you let AI send it? Five decisions under pressure.">
+<meta property="og:logo" content="https://shanklin.ai/reeves/avatar.png">
+<meta property="og:url" content="https://shanklin.ai/lessons/agent-decisions/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Would you let AI send it? | Daniel Shanklin">
+<meta name="twitter:description" content="Run a fictional order desk through five decisions about evidence, authority, retries, model changes and human review capacity.">
+<meta name="twitter:image" content="https://shanklin.ai/lessons/agent-decisions/card.png">
+<meta name="twitter:image:alt" content="Would you let AI send it? Five decisions under pressure.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would you let AI send it? | Daniel Shanklin</title>
+<meta name="description" content="Run a fictional order desk through five decisions about evidence, authority, retries, model changes and human review capacity.">
+<link rel="canonical" href="https://shanklin.ai/lessons/agent-decisions/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://shanklin.ai/lessons/agent-decisions/",
+  "@type": "WebPage",
+  "name": "Would you let AI send it? | Daniel Shanklin"
+}
+</script>
+<link rel="icon" type="image/png" href="/assets/img/favicon-daniel-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,400..800;1,9..144,0..100,0..1,400..800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
+<link rel="alternate" type="text/markdown" title="Markdown version" href="/lessons/agent-decisions/index.md">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+<link rel="stylesheet" href="/assets/css/direction.css?v=7">
+<link rel="stylesheet" href="decisions.css">
+</head>
+<body>
+<main class="portal">
+  <header class="mast"><a class="identity" href="/">Daniel Shanklin</a><a href="/#start">Prompting exercise →</a></header>
+  <article class="practice standalone" id="simulation">
+    <small>Advanced · Fictional order desk</small>
+    <h1>Would you let AI <em>send it?</em></h1>
+    <noscript><a href="index.md">Read the five decisions and answer key</a></noscript>
+    <div class="meter"><span id="count"></span><progress max="5" value="1" aria-label="Decisions"></progress></div>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="round">
+      <p id="setup"></p>
+      <ul id="evidence"></ul>
+      <div class="choices" id="options"></div>
+      <div hidden id="feedback">
+        <h3 id="result" tabindex="-1"></h3>
+        <p id="reason"></p>
+        <details class="deeper"><summary id="principle"></summary><p id="rule"></p></details>
+        <div id="lab" hidden>
+          <label for="volume">Daily orders</label>
+          <input id="volume" type="range" min="100" max="1200" step="10" value="600">
+          <output for="volume" id="load"></output>
+          <details class="deeper"><summary>Check the math</summary>
+            <p>Each order needs 0.15 × 4 + 0.85 × 0.10 × 2 = 0.77 review minutes on average. At 360 minutes per day, 467 orders is the theoretical ceiling. Leave headroom for variability.</p>
+          </details>
+        </div>
+        <div class="controls"><button type="button" id="advance">Next decision →</button></div>
+      </div>
+    </div>
+    <div id="finish" hidden>
+      <p id="takeaway"></p>
+      <p>When AI gets cheaper, what gets scarce on your team? Try this with a real workflow, using only information you’re allowed to share.</p>
+      <div class="example">
+        <details class="deeper"><summary>See your five test cases</summary><div id="tests"></div></details>
+        <button type="button" data-copy="tests" hidden>Copy test plan</button>
+        <span role="status"></span>
+      </div>
+      <a href="/lessons/first-ai-team/">Design a one-week trial →</a>
+      <div class="controls"><button type="button" id="restart">Run it again</button></div>
+    </div>
+    <div class="lesson-link">
+      <a id="public-example" href="/lessons/agent-decisions/" hidden>Permalink</a>
+      <button type="button" data-share hidden>Copy lesson link</button>
+      <span role="status"></span>
+    </div>
+
+
+  </article>
+</main>
+<script src="decisions.js" defer></script>
+<script src="/assets/js/lesson-copy.js" defer></script>
+<script src="/assets/js/lesson-link.js" defer></script>
+</body>
+</html>
