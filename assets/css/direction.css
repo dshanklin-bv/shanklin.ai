@@ -82,3 +82,15 @@ main.portal {max-width:1040px;padding:24px clamp(20px,5vw,48px) 0}
   .portal > section {margin:24px auto}
   .portal .cover h1 {font-size:clamp(26px,7.5vw,36px)}
 }
+
+.replies {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.replies div {padding:18px;border:1px solid var(--line);border-radius:12px}
+.replies div:last-child {background:var(--panel);border-color:var(--accent-ink)}
+.replies dt,.practice label {font:500 14px var(--mono);color:var(--body)}
+.replies div:last-child dt {color:var(--accent-ink)}
+.replies dd {margin:10px 0 0;font:500 21px/1.4 var(--font-display);color:var(--ink)}
+.deeper summary {cursor:pointer;color:var(--accent-ink);padding:12px 0}
+.practice textarea {display:block;box-sizing:border-box;width:100%;padding:12px;margin:10px 0 16px;min-height:9em;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--muted);border-radius:6px;font:inherit;font-size:16px;line-height:1.5;field-sizing:content}
+.practice button:disabled {cursor:default;opacity:.6}
+.practice #local-note {font-size:14px;color:var(--muted)}
+@media(max-width:620px){.replies {grid-template-columns:1fr;gap:10px}.replies div {padding:14px}.replies dd {font-size:18px}.practice textarea {min-height:16em}}
