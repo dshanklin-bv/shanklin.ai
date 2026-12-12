@@ -9,6 +9,8 @@
         status.textContent = 'Copied';
       } catch (error) {
 
+        const details = prompt.closest('details');
+        if (details) details.open = true;
         const selection = window.getSelection();
         const range = document.createRange();
         range.selectNodeContents(prompt);
