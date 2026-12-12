@@ -1,0 +1,11 @@
+#team {max-width:720px}
+#team em,#team output {color:var(--accent-ink)}
+#team label {display:block;margin-top:16px;font:600 15px/1.45 var(--font-body,sans-serif)}
+#team input,#team textarea {display:block;box-sizing:border-box;width:100%;margin:6px 0 0;background:var(--panel);color:var(--ink);border:1px solid var(--muted);padding:10px;border-radius:8px;font:400 16px/1.45 var(--font-body,sans-serif)}
+#team textarea {min-height:0;field-sizing:content}
+#team .numbers {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#team small,#team output {display:block;margin:20px 0;line-height:1.5}
+#plan {white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px;line-height:1.6}
+#plan::first-line {font-weight:bold;color:var(--accent-ink)}
+#team h2:focus {outline:none}
+@media(max-width:630px){#team .numbers {grid-template-columns:1fr;gap:0}#team textarea {min-height:6em}}

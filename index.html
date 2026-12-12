@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
 <link rel="alternate" type="text/markdown" title="Markdown version" href="/index.md">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="stylesheet" href="/assets/css/direction.css?v=5">
+<link rel="stylesheet" href="/assets/css/direction.css?v=7">
 </head>
 <body>
 
@@ -47,7 +47,10 @@
       <summary>Menu</summary>
       <nav aria-label="Main">
         <a href="#story">My story</a>
-        <a href="#start">AI exercise</a>
+        <a href="#start">Prompting exercise</a>
+        <a href="/lessons/agent-decisions/">Would you let AI send it?</a>
+        <a href="/lessons/after-ai/">What happens after AI?</a>
+        <a href="/lessons/first-ai-team/">Your first AI team</a>
         <a href="#projects">Projects</a>
         <span class="themes" role="group" aria-label="Theme">
     <button data-set-theme="light">light</button><button data-set-theme="dark">dark</button><button data-set-theme="ai">ai</button>
@@ -59,7 +62,7 @@
     <div>
       <h1>“You cannot control where you are standing, but you can control where you are <em>pointing.</em>”</h1>
       <a class="credit" href="#story">— My grandfather</a>
-      <a class="invitation" href="#start">Try the four-step AI exercise →</a>
+      <a class="invitation" href="/lessons/agent-decisions/">Try five AI decisions →</a>
     </div>
   </section>
   <section id="story" tabindex="-1">
@@ -83,9 +86,9 @@
       <h3>Where are you standing?</h3>
       <p>Pick the one that feels familiar.</p>
       <div class="choices" hidden>
-        <button type="button" data-choice="0">I’m overwhelmed by a deadline.</button>
-        <button type="button" data-choice="1">I’m frustrated with how much time my team loses.</button>
-        <button type="button" data-choice="2">I’m second-guessing myself at work.</button>
+        <button type="button" data-choice="0" data-path="/lessons/deadline/">I’m overwhelmed by a deadline.</button>
+        <button type="button" data-choice="1" data-path="/lessons/team-time/">I’m frustrated with how much time my team loses.</button>
+        <button type="button" data-choice="2" data-path="/lessons/speak-up/">I’m second-guessing myself at work.</button>
       </div>
     </div>
     <div data-step="2">
@@ -117,27 +120,57 @@
       <p>Adapt this in your AI chat. Share only what you’re comfortable sharing.</p>
     </div>
     <div data-step="3">
-      <h3>What changes when you say how you feel?</h3>
-      <p data-case="0">“I keep rewriting the first paragraph” tells AI where I’m stuck. Starting with the decision gives me a way in. Asking for unsupported claims makes my confidence depend on what I can defend.</p>
-      <p data-case="1">The worry about extra work changes the test. A draft that takes five minutes to generate and an hour to fix could cost us time. A one-week trial gives the team a chance to find that out before committing.</p>
-      <p data-case="2">“I stayed quiet” changes the assignment. A polished script would leave me without practice answering a challenge. Asking AI to wait gives me that practice, and the second try lets me use the feedback right away.</p>
-      <p>Try this follow-up in the same chat to compare two ways AI could respond.</p>
+      <h3>How might AI answer differently?</h3>
+      <p>Two sample replies to the same task.</p>
+      <div data-case="0">
+        <dl class="replies">
+          <div><dt>Just the task</dt><dd>“Send me your notes and I’ll organize them into a proposal.”</dd></div>
+          <div><dt>With your context</dt><dd>“Leave the opening alone for a minute. What decision do you need from the team at four?”</dd></div>
+        </dl>
+        <p>I’m stuck on the first paragraph. Asking for one decision gives me a way to start without having to write it.</p>
+      </div>
+      <div data-case="1">
+        <dl class="replies">
+          <div><dt>Just the task</dt><dd>“Let’s build an agent to draft the Friday report.”</dd></div>
+          <div><dt>With your context</dt><dd>“What takes the longest to double-check on Fridays? Let’s see if an agent would actually save you time there.”</dd></div>
+        </dl>
+        <p>I’m worried about giving my team more work. So I’d measure the time we spend checking the report, too.</p>
+      </div>
+      <div data-case="2">
+        <dl class="replies">
+          <div><dt>Just the task</dt><dd>“Here’s a script for raising your idea at the next meeting.”</dd></div>
+          <div><dt>With your context</dt><dd>“Tell me the idea you held back. I’ll ask one tough question and wait for you to answer.”</dd></div>
+        </dl>
+        <p>I’m nervous about being challenged. A chance to practice answering helps me prepare for the part I’m afraid of.</p>
+      </div>
+      <details class="deeper">
+        <summary>Try the comparison in your own chat</summary>
+        <p>After you try the example, paste this follow-up into the same conversation.</p>
       <div class="example">
         <p id="prompt-4">Look back at my original request. Quote the words that tell you where I’m starting, what I want to accomplish, and how I want to feel afterward. For each, explain how it could change the help you offer. Show me two possible opening replies, one with the emotional context and one without it. What did you have to assume? Ask me one question to check whether your approach actually helps.</p>
         <button type="button" data-copy="prompt-4" hidden>Copy follow-up</button>
         <span role="status"></span>
       </div>
+      </details>
     </div>
     <div data-step="4">
       <h3>You’re done. Take this with you.</h3>
-      <p>Next time, try filling in these blanks. Give AI a starting point, a direction and one way to help.</p>
+      <p>Replace the brackets with your own words, or copy the template for later.</p>
       <div class="example">
-        <p id="template">I’m dealing with [situation] and I feel [emotion]. I want to [goal] and come away feeling [desired state]. What would help me most right now is [kind of help]. Start by [one small step].</p>
+        <label for="template">Your prompt</label>
+        <textarea id="template" rows="5" autocomplete="off" spellcheck="false" aria-describedby="local-note">I’m dealing with [situation] and I feel [emotion]. I want to [goal] and come away feeling [desired state]. What would help me most right now is [kind of help]. Start by [one small step].</textarea>
         <button type="button" data-copy="template" hidden>Copy template</button>
         <span role="status"></span>
       </div>
-      <p>After the first reply, ask yourself, “Am I closer to my goal? Does the next step feel more manageable?” If either answer is no, tell AI what’s still getting in your way.</p>
+      <p id="local-note">This page doesn’t save or send your draft.</p>
+      <p>After the first reply, ask yourself, “Am I closer to my goal? Does the next step feel more manageable?”</p>
+      <a href="/lessons/agent-decisions/">Next · Would you let AI send it? →</a><br>
       <a href="/reeves/tutorials/">Explore Reeves’ AI tutorials →</a>
+    </div>
+    <div class="lesson-link" hidden>
+      <a id="public-example" href="/lessons/deadline/">Open standalone example</a>
+      <button type="button" data-share hidden>Copy lesson link</button>
+      <span role="status"></span>
     </div>
     <div class="controls" hidden>
       <button type="button" id="previous">← Back</button>
@@ -205,6 +238,14 @@
 
 <script>
 (function(){
+  const draft = document.getElementById('template');
+  const copyDraft = document.querySelector('[data-copy="template"]');
+  draft.addEventListener('input', () => {
+    copyDraft.disabled = !draft.value.trim();
+    copyDraft.textContent = draft.value === draft.defaultValue ? 'Copy template' : 'Copy my prompt';
+    copyDraft.nextElementSibling.textContent = '';
+  });
+
   document.querySelectorAll('[data-copy]').forEach(function(button){
     button.hidden = false;
     button.addEventListener('click', async function(){
@@ -212,9 +253,15 @@
       const status = button.nextElementSibling;
       status.textContent = '';
       try {
-        await navigator.clipboard.writeText(prompt.textContent.trim());
+        await navigator.clipboard.writeText((prompt === draft ? draft.value : prompt.textContent).trim());
         status.textContent = 'Copied';
       } catch (error) {
+        if (prompt === draft) {
+          draft.focus();
+          draft.select();
+          status.textContent = 'Draft selected. Use your device’s Copy command.';
+          return;
+        }
         const selection = window.getSelection();
         const range = document.createRange();
         range.selectNodeContents(prompt);
@@ -234,6 +281,7 @@
   let step = 1;
 
   function showStep(number, moveFocus = true) {
+    if (number !== step) lesson.querySelector('.deeper').open = false;
     step = number;
     steps.forEach((panel, i) => { panel.hidden = i + 1 !== step; });
     lesson.querySelectorAll('[data-case]').forEach(el => { el.hidden = el.dataset.case !== choice; });
@@ -241,6 +289,8 @@
     count.textContent = 'Step ' + step + ' of ' + steps.length;
     lesson.querySelector('progress').value = step;
     controls.hidden = step === 1;
+    lesson.querySelector('.lesson-link').hidden = step !== 3 && step !== 4;
+    lesson.querySelector('#public-example').href = lesson.querySelector('[data-choice="' + choice + '"]').dataset.path;
     advance.textContent = ['', '', 'Why this works →', 'Finish & get my template →', 'Try another situation'][step];
     const heading = steps[step - 1].querySelector('h3');
     heading.tabIndex = -1;
@@ -296,5 +346,6 @@
 })();
 </script>
 <script src="/assets/js/webmcp-tools.js" defer></script>
+<script src="/assets/js/lesson-link.js" defer></script>
 </body>
 </html>
