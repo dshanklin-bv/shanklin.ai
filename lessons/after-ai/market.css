@@ -1,0 +1,20 @@
+#market {max-width:720px;margin-top:24px;padding-top:16px}
+#market h1 {font-size:clamp(30px,4vw,44px);margin:10px 0}
+#market h2 {outline:none;font-size:clamp(22px,3vw,28px)}
+#market p {font-size:16px;line-height:1.5}
+#market em,#market output,#market .winning,#market .choices span {color:var(--accent-ink)}
+#market .facts {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;margin-bottom:14px;font-weight:600}
+#market .choices button {padding:10px 14px;font-size:16px}
+#market .choices button::after {display:none}
+#market .choices span {font:14px var(--mono)}
+#market .meter {margin:14px 0}
+#market .controls {margin-bottom:16px}
+#market .controls a {margin:0}
+#market label {display:flex;justify-content:space-between}
+#market input {display:block;width:100%;accent-color:var(--accent);margin:6px 0 15px;height:28px}
+#market .strategy {display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0;font-size:15px}
+#market .strategy i {grid-column:1/-1;height:4px;background:var(--muted)}
+#market .winning i {background:var(--accent)}
+#market #math,#market #live {padding:12px 16px;background:var(--panel);margin-top:20px}
+#market .example {margin-top:26px}
+#market #brief {overflow-wrap:anywhere}

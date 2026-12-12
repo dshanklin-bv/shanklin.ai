@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="AI made quotes 10× faster. Now what? | Daniel Shanklin">
+<meta property="og:description" content="Run a fictional solar installer. Decide where to spend as AI accelerates quotes, demand rises and margins shrink.">
+<meta property="og:image" content="https://shanklin.ai/lessons/after-ai/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI made quotes 10× faster. Now what?">
+<meta property="og:logo" content="https://shanklin.ai/reeves/avatar.png">
+<meta property="og:url" content="https://shanklin.ai/lessons/after-ai/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI made quotes 10× faster. Now what? | Daniel Shanklin">
+<meta name="twitter:description" content="Run a fictional solar installer. Decide where to spend as AI accelerates quotes, demand rises and margins shrink.">
+<meta name="twitter:image" content="https://shanklin.ai/lessons/after-ai/card.png">
+<meta name="twitter:image:alt" content="AI made quotes 10× faster. Now what?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI made quotes 10× faster. Now what? | Daniel Shanklin</title>
+<meta name="description" content="Run a fictional solar installer. Decide where to spend as AI accelerates quotes, demand rises and margins shrink.">
+<link rel="canonical" href="https://shanklin.ai/lessons/after-ai/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://shanklin.ai/lessons/after-ai/",
+  "@type": "WebPage",
+  "name": "AI made quotes 10× faster. Now what? | Daniel Shanklin"
+}
+</script>
+<link rel="icon" type="image/png" href="/assets/img/favicon-daniel-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,400..800;1,9..144,0..100,0..1,400..800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
+<link rel="alternate" type="text/markdown" title="Markdown version" href="/lessons/after-ai/index.md">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+<link rel="stylesheet" href="/assets/css/direction.css?v=7">
+<link rel="stylesheet" href="market.css">
+</head>
+<body>
+<main class="portal">
+  <header class="mast"><a class="identity" href="/">Daniel Shanklin</a><a href="/lessons/agent-decisions/">Agent decisions →</a></header>
+  <article class="practice standalone" id="market">
+    <small>Fictional business · Three rounds</small>
+    <h1>AI made quotes 10× faster.<br><em>Now what?</em></h1>
+    <noscript><a href="index.md">Read the case and worked example</a></noscript>
+    <div id="game" hidden>
+      <div class="meter"><span id="count"></span><progress max="3" value="1" aria-label="Rounds"></progress></div>
+      <h2 tabindex="-1" id="headline"></h2>
+      <div id="decide">
+        <p id="context"></p>
+        <div class="facts"><span id="leads"></span><span id="price"></span></div>
+        <p>Your solar company wins 25% of reviewed quotes. Each week, AI can draft 200, people can review 80, and crews can install 12 systems.</p>
+        <p><strong>Maximize this week’s contribution.</strong> Each option lasts one week.</p>
+        <div class="choices" id="choices"></div>
+      </div>
+      <div id="reveal" hidden>
+        <p id="insight"></p>
+        <div id="results"></div>
+        <p id="math"></p>
+        <div class="controls"><button id="advance" type="button">Next round →</button></div>
+      </div>
+      <div id="finish" hidden>
+        <p id="score"></p>
+        <details class="deeper"><summary>Your three decisions</summary><ol id="history"></ol></details>
+        <h3>Find the tipping point</h3>
+        <label for="demand">Weekly requests <output id="requests"></output></label>
+        <input type="range" min="10" max="240" step="1" value="90" id="demand">
+        <label for="unit">Contribution per install <output id="unitDisplay"></output></label>
+        <input type="range" min="50" max="1000" step="25" value="500" id="unit">
+        <div id="live" aria-live="polite"></div>
+        <div id="bars"></div>
+        <div class="example">
+          <details class="deeper"><summary>Adapt this test to your business</summary><p id="brief"></p></details>
+          <button data-copy="brief" type="button" hidden>Copy exercise</button><span role="status"></span>
+        </div>
+        <div class="controls"><button id="reset" type="button">Play again</button><a href="/lessons/first-ai-team/">Plan a trial →</a></div>
+      </div>
+      <details class="deeper" id="model"><summary>Rules and assumptions</summary>
+        <p>Before AI you could draft 20 quotes weekly. Now draft capacity is 200 and the AI cost is fixed. All scenarios use the same 80 reviews. One request needs one quote.</p>
+        <p>Expected installs = the smaller of crew capacity and reviewed quotes × win rate. Weekly contribution = installs × contribution per install less the chosen option’s fee. A win beyond capacity is lost. No backlog carries over.</p>
+        <p>These are simplified averages, so fractional installs are possible. Real demand varies. The model ignores fixed overhead, lead times and quality changes. The numbers illustrate tradeoffs, not a forecast.</p>
+      </details>
+    </div>
+    <div class="lesson-link"><a id="public-example" href="/lessons/after-ai/" hidden>Permalink</a><button type="button" data-share hidden>Copy exercise link</button><span role="status"></span></div>
+  </article>
+</main>
+<script src="market.js" defer></script>
+<script src="/assets/js/lesson-copy.js" defer></script>
+<script src="/assets/js/lesson-link.js" defer></script>
+</body>
+</html>
