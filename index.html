@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
 <link rel="alternate" type="text/markdown" title="Markdown version" href="/index.md">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="stylesheet" href="/assets/css/direction.css?v=6">
+<link rel="stylesheet" href="/assets/css/direction.css?v=7">
 </head>
 <body>
 
@@ -83,9 +83,9 @@
       <h3>Where are you standing?</h3>
       <p>Pick the one that feels familiar.</p>
       <div class="choices" hidden>
-        <button type="button" data-choice="0">I’m overwhelmed by a deadline.</button>
-        <button type="button" data-choice="1">I’m frustrated with how much time my team loses.</button>
-        <button type="button" data-choice="2">I’m second-guessing myself at work.</button>
+        <button type="button" data-choice="0" data-path="/lessons/deadline/">I’m overwhelmed by a deadline.</button>
+        <button type="button" data-choice="1" data-path="/lessons/team-time/">I’m frustrated with how much time my team loses.</button>
+        <button type="button" data-choice="2" data-path="/lessons/speak-up/">I’m second-guessing myself at work.</button>
       </div>
     </div>
     <div data-step="2">
@@ -162,6 +162,11 @@
       <p id="local-note">This page doesn’t save or send your draft.</p>
       <p>After the first reply, ask yourself, “Am I closer to my goal? Does the next step feel more manageable?”</p>
       <a href="/reeves/tutorials/">Explore Reeves’ AI tutorials →</a>
+    </div>
+    <div class="lesson-link" hidden>
+      <a id="public-example" href="/lessons/deadline/">Open standalone example</a>
+      <button type="button" data-share hidden>Copy lesson link</button>
+      <span role="status"></span>
     </div>
     <div class="controls" hidden>
       <button type="button" id="previous">← Back</button>
@@ -280,6 +285,8 @@
     count.textContent = 'Step ' + step + ' of ' + steps.length;
     lesson.querySelector('progress').value = step;
     controls.hidden = step === 1;
+    lesson.querySelector('.lesson-link').hidden = step !== 3 && step !== 4;
+    lesson.querySelector('#public-example').href = lesson.querySelector('[data-choice="' + choice + '"]').dataset.path;
     advance.textContent = ['', '', 'Why this works →', 'Finish & get my template →', 'Try another situation'][step];
     const heading = steps[step - 1].querySelector('h3');
     heading.tabIndex = -1;
@@ -335,5 +342,6 @@
 })();
 </script>
 <script src="/assets/js/webmcp-tools.js" defer></script>
+<script src="/assets/js/lesson-link.js" defer></script>
 </body>
 </html>

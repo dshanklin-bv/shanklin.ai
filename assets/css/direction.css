@@ -94,3 +94,12 @@ main.portal {max-width:1040px;padding:24px clamp(20px,5vw,48px) 0}
 .practice button:disabled {cursor:default;opacity:.6}
 .practice #local-note {font-size:14px;color:var(--muted)}
 @media(max-width:620px){.replies {grid-template-columns:1fr;gap:10px}.replies div {padding:14px}.replies dd {font-size:18px}.practice textarea {min-height:16em}}
+
+.lesson-link {display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:18px}
+.practice .lesson-link a,.lesson-link button {margin:0;padding:10px 0;font-family:inherit;font-size:14px;color:var(--body);text-decoration:underline;text-underline-offset:4px}
+.lesson-link button {cursor:pointer;background:none;border:0;min-height:44px}
+.lesson-link span {overflow-wrap:anywhere}
+article.standalone {max-width:800px;margin:42px auto 72px}
+.standalone h1 {font:500 clamp(30px,5vw,46px)/1.13 var(--font-display);letter-spacing:-.025em;margin:0 0 18px}
+.standalone small {color:var(--muted);font:14px var(--mono)}
+.standalone .example {margin-top:12px}
