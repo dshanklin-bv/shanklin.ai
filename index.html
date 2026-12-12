@@ -36,53 +36,30 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
 <link rel="alternate" type="text/markdown" title="Markdown version" href="/index.md">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="stylesheet" href="/assets/css/direction.css?v=4">
+<link rel="stylesheet" href="/assets/css/direction.css?v=5">
 </head>
 <body>
 
-<div class="corner-themes">
-  <span class="themes" role="group" aria-label="Theme">
-    <button data-set-theme="light">light</button><button data-set-theme="dark">dark</button><button data-set-theme="ai">ai</button>
-  </span>
-</div>
-
 <main class="portal">
   <header class="mast">
-    <a href="#home" class="identity"><img src="/assets/img/daniel-photo.png" alt="" width="48" height="48">Daniel Shanklin</a>
-    <nav aria-label="Main"><a href="#story">My story</a><a href="#projects">Projects</a></nav>
+    <a href="#home" class="identity">Daniel Shanklin</a>
+    <details class="site-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <a href="#story">My story</a>
+        <a href="#start">AI exercise</a>
+        <a href="#projects">Projects</a>
+        <span class="themes" role="group" aria-label="Theme">
+    <button data-set-theme="light">light</button><button data-set-theme="dark">dark</button><button data-set-theme="ai">ai</button>
+  </span>
+      </nav>
+    </details>
   </header>
   <section id="home" class="cover" tabindex="-1">
-    <svg class="compass" viewBox="-180 -180 360 360" aria-hidden="true" fill="none" stroke="currentColor">
-        <defs>
-          <g id="division">
-            <path d="M0-134v18" stroke-width="2"/>
-            <path d="M0-134v7" transform="rotate(5)"/>
-            <path d="M0-134v7" transform="rotate(10)"/>
-            <path d="M0-134v11" transform="rotate(15)"/>
-            <path d="M0-134v7" transform="rotate(20)"/>
-            <path d="M0-134v7" transform="rotate(25)"/>
-          </g>
-          <g id="quadrant"><use href="#division"/><use href="#division" transform="rotate(30)"/><use href="#division" transform="rotate(60)"/></g>
-        </defs>
-        <g opacity=".48">
-          <circle r="141"/><circle r="110"/><circle r="78" stroke-dasharray="1 6"/>
-          <path d="M0-104V104M-104 0H104M-71-71L71 71M-71 71L71-71" opacity=".5"/>
-        </g>
-        <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/><use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
-        <g stroke="none" fill="currentColor" font-size="16" text-anchor="middle">
-          <text y="-152" fill="var(--accent-ink)">N</text><text y="164">S</text><text x="-159" y="6">W</text><text x="159" y="6">E</text>
-        </g>
-        <g transform="rotate(36)" stroke="none">
-          <path fill="var(--ink)" d="M0 121L-20 0H20Z"/>
-          <path fill="var(--accent)" d="M0-121L-20 0H20Z"/>
-          <path fill="var(--bg)" opacity=".32" d="M0-121L20 0L0 121Z"/>
-          <circle r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle r="4" fill="var(--accent)"/>
-        </g>
-      </svg>
     <div>
       <h1>“You cannot control where you are standing, but you can control where you are <em>pointing.</em>”</h1>
       <a class="credit" href="#story">— My grandfather</a>
-      <div class="begin"><a href="#start">Try my AI exercise →</a><span>4 steps</span></div>
+      <a class="invitation" href="#start">Try the four-step AI exercise →</a>
     </div>
   </section>
   <section id="story" tabindex="-1">
@@ -287,6 +264,20 @@
   window.addEventListener('hashchange', () => {
     if (location.hash === '#start') showStep(1, false);
     window.scrollTo(0, 0);
+  });
+
+  const menu = document.querySelector('.site-menu');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
 
   function set(t, persist){
