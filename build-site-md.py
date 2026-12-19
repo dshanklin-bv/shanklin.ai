@@ -29,6 +29,7 @@ PAGES = [
     ("reeves/cloud-pod-coding.md", "Cloud-Pod Coding"),
     ("reeves/task-systems.md", "Find Your Next Task System"),
     ("reeves/x-money-3-percent-debit-6-percent-cash.md", "X Money pays 3% back on a debit card and 6% on cash"),
+    ("reeves/tony-micellis-van.md", "Tony Micelli's Van: An Investigation"),
     ("reeves/tutorials.md", "Tutorials"),
     ("reeves/tutorials/ai-friendly-website.md", "How to Make Your Website AI-Friendly"),
     ("reeves/tutorials/build-your-own.md", "Build Your Own: overview"),

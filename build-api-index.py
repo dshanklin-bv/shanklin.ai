@@ -21,6 +21,7 @@ POSTS = {
     "reeves/cloud-pod-coding",
     "reeves/task-systems",
     "reeves/x-money-3-percent-debit-6-percent-cash",
+    "reeves/tony-micellis-van",
 }
 NO_TWIN = {
     "reeves/brand/letterhead",  # rich letterhead page; no markdown twin (open decision)

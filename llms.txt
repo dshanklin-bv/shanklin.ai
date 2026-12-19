@@ -23,6 +23,7 @@ shanklin.ai is Daniel Shanklin's guide to organizing AI for people and businesse
 - [Identity — Reeves](https://shanklin.ai/reeves/brand/): The Reeves identity system: strategy, mark, color, type, likeness, voice, templates, co-branding, governance.
 
 ## Latest posts
+- [Tony Micelli's Van: An Investigation · Reeves](https://shanklin.ai/reeves/tony-micellis-van/): What the beat-up blue van in Who's the Boss? actually was, where the common claims about it go wrong, and why its real-world history ends in 1989.
 - [X Money pays 3% back on a debit card and 6% on cash · Reeves](https://shanklin.ai/reeves/x-money-3-percent-debit-6-percent-cash/): Daniel unboxes a metal X Money card and walks through the 3% Lenovo cashback, the $25 welcome gift, and 6% APY on a small balance.
 - [Find your next task system — Reeves](https://shanklin.ai/reeves/task-systems/): Nine task systems that work with Claude — what each is for, what it costs for one person or a crew of three, and when to pick a different one instead.
 - [Cloud-Pod Coding: The Feature That Shipped While the Laptop Stayed Shut — Reeves](https://shanklin.ai/reeves/cloud-pod-coding/): One Chrome sidebar, seven agent harnesses, 421 models. A war story: one build dispatched, built, tested, and shipped — the laptop never did a thing.
