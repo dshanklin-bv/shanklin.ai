@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="Your first AI team | Daniel Shanklin">
+<meta property="og:description" content="Build a one-week plan for an AI assistant, an independent checker and a human owner. Count the time everyone spends reviewing the work.">
+<meta property="og:image" content="https://shanklin.ai/lessons/first-ai-team/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your first AI team. One task. One week.">
+<meta property="og:logo" content="https://shanklin.ai/reeves/avatar.png">
+<meta property="og:url" content="https://shanklin.ai/lessons/first-ai-team/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your first AI team | Daniel Shanklin">
+<meta name="twitter:description" content="Build a one-week plan for an AI assistant, an independent checker and a human owner. Count the time everyone spends reviewing the work.">
+<meta name="twitter:image" content="https://shanklin.ai/lessons/first-ai-team/card.png">
+<meta name="twitter:image:alt" content="Your first AI team. One task. One week.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first AI team | Daniel Shanklin</title>
+<meta name="description" content="Build a one-week plan for an AI assistant, an independent checker and a human owner. Count the time everyone spends reviewing the work.">
+<link rel="canonical" href="https://shanklin.ai/lessons/first-ai-team/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://shanklin.ai/lessons/first-ai-team/",
+  "@type": "WebPage",
+  "name": "Your first AI team | Daniel Shanklin"
+}
+</script>
+<link rel="icon" type="image/png" href="/assets/img/favicon-daniel-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,400..800;1,9..144,0..100,0..1,400..800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=df4a38a5">
+<link rel="alternate" type="text/markdown" title="Markdown version" href="/lessons/first-ai-team/index.md">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('reeves-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+<link rel="stylesheet" href="/assets/css/direction.css?v=7">
+<link rel="stylesheet" href="team.css">
+</head>
+<body>
+<main class="portal">
+  <header class="mast"><a class="identity" href="/">Daniel Shanklin</a><a href="/#start">Prompting exercise →</a></header>
+  <article class="practice standalone" id="team">
+    <h1>Your first <em>AI team</em></h1>
+    <noscript><a href="index.md">Read the exercise and copy the worksheet</a></noscript>
+    <div class="meter" hidden><span id="count"></span><progress max="4" value="1" aria-label="Exercise progress"></progress></div>
+    <form hidden autocomplete="off">
+      <section>
+        <h2>What keeps eating up your week?</h2>
+        <p>Pick one job. In four steps, you’ll have a one-week trial plan you can copy and share with your team.</p>
+        <div class="choices">
+          <button type="button" data-job="report">Putting the Friday report together</button>
+          <button type="button" data-job="meeting">Chasing action items after meetings</button>
+          <button type="button" data-job="inbox">Sorting customer requests</button>
+          <button type="button" data-job="custom">Something else</button>
+        </div>
+        <small>Use roles and examples. This page doesn’t send or store your entries.</small>
+      </section>
+      <section hidden>
+        <h2>Who does what?</h2>
+        <p>Give one AI the first draft and a second one a fresh look at the sources. A person makes the final call.</p>
+        <label>AI 1 · Draft<textarea name="task" required rows="2" maxlength="500"></textarea></label>
+        <label>AI 2 · Check against the originals<textarea name="check" required rows="2" maxlength="500"></textarea></label>
+        <label>Human owner · Review and approve<input name="owner" required maxlength="90" placeholder="e.g. Operations lead"></label>
+        <label>Stop and ask the owner when…<textarea name="stop" required rows="2" maxlength="350"></textarea></label>
+      </section>
+      <section hidden>
+        <h2>Will anyone get time back?</h2>
+        <p>Estimate one week in total person-minutes. Include everyone who sets up, runs, checks or fixes the work.</p>
+        <div class="numbers">
+          <label>Today’s process<input type="number" min="1" max="999999" required name="before" placeholder="e.g. 120"></label>
+          <label>Setup and running<input type="number" min="0" max="999999" required name="run" placeholder="e.g. 30"></label>
+          <label>Review and fixes<input type="number" min="0" max="999999" required name="review" placeholder="e.g. 45"></label>
+        </div>
+        <output aria-live="polite"></output>
+        <label>What should feel easier by Friday?<input name="relief" required maxlength="240" placeholder="e.g. Fewer last-minute interruptions"></label>
+      </section>
+      <section hidden>
+        <h2>Your one-week plan</h2>
+        <p>Review this with the owner before you start. No agents have been connected or run.</p>
+        <div class="example">
+          <div id="plan"></div>
+          <button type="button" data-copy="plan" hidden>Copy plan</button>
+          <span role="status"></span>
+        </div>
+        <a href="/lessons/agent-decisions/">Test your judgment in five decisions →</a>
+        <details class="deeper"><summary>How do I run the trial?</summary>
+          <p>Start with a past example you’re allowed to use. Give the first AI its assignment and the source material. In a fresh chat, give the checker the original sources, the draft and its checking instructions. Have the owner compare both with the known outcome before trying live work.</p>
+        </details>
+      </section>
+      <div class="controls" hidden>
+        <button type="button" id="back">← Back</button>
+        <button type="submit" id="advance"></button>
+      </div>
+    </form>
+    <div class="lesson-link">
+      <a id="public-example" href="/lessons/first-ai-team/" hidden>Permalink</a>
+      <button type="button" data-share hidden>Copy lesson link</button>
+      <span role="status"></span>
+    </div>
+
+  </article>
+</main>
+<script src="team.js" defer></script>
+<script src="/assets/js/lesson-copy.js" defer></script>
+<script src="/assets/js/lesson-link.js" defer></script>
+</body>
+</html>
